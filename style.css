@@ -11,18 +11,41 @@
    them with any online "color picker".
    ===================================================================== */
 :root {
-  --color-background:     #260547;  /* page background (deep space navy) */
-  --color-background-alt: #131a30;  /* alternate section background */
-  --color-surface:        #1b2440;  /* cards and the header */
-  --color-text:           #e8eaf2;  /* main text */
-  --color-text-muted:     #a9b0c7;  /* smaller, secondary text */
-  --color-accent:         #965096;  /* gold: your name, headings, buttons */
-  --color-accent-dark:    #c9a823;  /* button color when hovered */
-  --color-on-accent:      #0b0f1e;  /* text that sits on top of gold buttons */
-  --color-border:         #965096;  /* thin lines and outlines */
+  /* ---- Twilight palette (inspired by your sunset photo) ---- */
+  --twilight-indigo:  #0e0a30;  /* deep indigo blue, top of the sky */
+  --twilight-violet:  #220044;  /* your #330066, darkened */
+  --twilight-plum:    #1a0024;  /* your #260033, darkened */
+  --twilight-wine:    #220022;  /* your #330033, darkened */
+  --twilight-magenta: #4a1442;  /* pink glow near the horizon */
 
-  /* Hero banner gradient (top of the home page) */
-  --hero-gradient: radial-gradient(ellipse at 70% 20%, #2a2f6b 0%, #0b0f1e 60%);
+  --color-background:     #1a0024;  /* solid fallback if gradients are not shown */
+  --color-background-alt: rgba(10, 4, 22, 0.5);   /* tint over alternate sections */
+  --color-surface:        rgba(22, 8, 38, 0.88);  /* cards, header and footer */
+  --color-text:           #fbeedd;  /* cream: main text */
+  --color-text-muted:     #dcc6dc;  /* soft lilac: smaller text */
+  --color-accent:         #f7b8d2;  /* pastel pink: name, headings, links */
+  --color-accent-2:       #fbe3c4;  /* cream: second color in buttons */
+  --color-accent-dark:    #f39cc0;  /* pink when a button is hovered */
+  --color-on-accent:      #260033;  /* dark text on pink buttons */
+  --color-border:         rgba(247, 184, 210, 0.22);  /* thin pink lines */
+
+  /* ---- GRADIENTS: change the colors inside these to adjust them ---- */
+  /* Whole-page background: indigo at the top fading to plum and wine */
+  --page-gradient: linear-gradient(180deg,
+      var(--twilight-indigo) 0%,
+      var(--twilight-violet) 35%,
+      var(--twilight-plum) 70%,
+      var(--twilight-wine) 100%);
+
+  /* Banner at the top of each page: a sunset, indigo sky to pink horizon */
+  --hero-gradient: linear-gradient(180deg,
+      var(--twilight-indigo) 0%,
+      var(--twilight-violet) 45%,
+      var(--twilight-magenta) 85%,
+      #561a4c 100%);
+
+  /* Buttons: pastel pink to cream */
+  --button-gradient: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
 
   /* FONTS: change "Montserrat" here and in the Google Fonts link in each page */
   --font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -49,7 +72,10 @@ body {
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--color-text);
-  background: var(--color-background);
+  background-color: var(--color-background);  /* fallback */
+  background-image: var(--page-gradient);
+  background-attachment: fixed;  /* gradient stays put while you scroll */
+  min-height: 100vh;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -168,6 +194,12 @@ a:focus-visible, button:focus-visible {
 }
 .hero .container, .page-banner .container { position: relative; }
 .hero h1 { color: var(--color-accent); }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero h1 {
+    background-image: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
 .eyebrow {
   text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem;
   color: var(--color-text-muted); margin-bottom: 0.8em;
@@ -204,13 +236,14 @@ a:focus-visible, button:focus-visible {
 .hero .button-row { justify-content: center; }
 .button {
   display: inline-block; padding: 0.75em 1.5em; border-radius: var(--radius);
-  background: var(--color-accent); color: var(--color-on-accent);
-  font-weight: 700; text-decoration: none; border: 2px solid var(--color-accent);
-  transition: background 0.2s, color 0.2s;
+  background: var(--color-accent); background-image: var(--button-gradient);
+  color: var(--color-on-accent);
+  font-weight: 700; text-decoration: none; border: 2px solid transparent;
+  transition: filter 0.2s, box-shadow 0.2s;
 }
-.button:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); color: var(--color-on-accent); }
-.button-outline { background: transparent; color: var(--color-accent); }
-.button-outline:hover { background: var(--color-accent); color: var(--color-on-accent); }
+.button:hover { filter: brightness(1.06); box-shadow: 0 0 18px rgba(247, 184, 210, 0.45); color: var(--color-on-accent); }
+.button-outline { background: transparent; background-image: none; color: var(--color-accent); border-color: var(--color-accent); }
+.button-outline:hover { background-image: var(--button-gradient); color: var(--color-on-accent); }
 
 .text-link { font-weight: 600; }
 
