@@ -19,7 +19,7 @@
   --color-accent:         #965096;  /* gold: your name, headings, buttons */
   --color-accent-dark:    #c9a823;  /* button color when hovered */
   --color-on-accent:      #0b0f1e;  /* text that sits on top of gold buttons */
-  --color-border:         #2c3658;  /* thin lines and outlines */
+  --color-border:         #965096;  /* thin lines and outlines */
 
   /* Hero banner gradient (top of the home page) */
   --hero-gradient: radial-gradient(ellipse at 70% 20%, #2a2f6b 0%, #0b0f1e 60%);
