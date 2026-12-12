@@ -1,0 +1,259 @@
+/* =====================================================================
+   Jordan Forman - personal website stylesheet
+   One file styles every page.
+   ===================================================================== */
+
+/* =====================================================================
+   1. COLORS  <-- CHANGE YOUR COLORS HERE
+   ---------------------------------------------------------------------
+   Every color on the site comes from this list. Change a value here and
+   it updates on every page. Colors are hex codes (#rrggbb); you can pick
+   them with any online "color picker".
+   ===================================================================== */
+:root {
+  --color-background:     #0b0f1e;  /* page background (deep space navy) */
+  --color-background-alt: #131a30;  /* alternate section background */
+  --color-surface:        #1b2440;  /* cards and the header */
+  --color-text:           #e8eaf2;  /* main text */
+  --color-text-muted:     #a9b0c7;  /* smaller, secondary text */
+  --color-accent:         #f4d03f;  /* gold: your name, headings, buttons */
+  --color-accent-dark:    #c9a823;  /* button color when hovered */
+  --color-on-accent:      #0b0f1e;  /* text that sits on top of gold buttons */
+  --color-border:         #2c3658;  /* thin lines and outlines */
+
+  /* Hero banner gradient (top of the home page) */
+  --hero-gradient: radial-gradient(ellipse at 70% 20%, #2a2f6b 0%, #0b0f1e 60%);
+
+  /* FONTS: change "Montserrat" here and in the Google Fonts link in each page */
+  --font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --max-width: 1100px;
+  --radius: 10px;
+}
+
+/* =====================================================================
+   2. BASICS
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-accent); }
+h3 { font-size: 1.2rem; margin-top: 1.6em; }
+p  { margin: 0 0 1em; }
+
+a { color: var(--color-accent); text-underline-offset: 3px; }
+a:hover { color: var(--color-text); }
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--color-accent); color: var(--color-on-accent);
+  padding: 0.6em 1em; z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+.container.narrow { max-width: 780px; }
+
+/* Placeholder text is outlined so it's easy to spot. Delete the
+   class="placeholder" once you've replaced the text. */
+.placeholder {
+  border-left: 3px dashed var(--color-accent);
+  padding-left: 0.8em;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* =====================================================================
+   3. HEADER AND MENU
+   ===================================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-border);
+}
+.header-inner {
+  max-width: var(--max-width); margin: 0 auto; padding: 0.8rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.site-name {
+  font-weight: 700; font-size: 1.2rem; letter-spacing: 0.04em;
+  color: var(--color-accent); text-decoration: none;
+}
+.site-nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+.site-nav a {
+  color: var(--color-text); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 0.3em 0; border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--color-accent); }
+.site-nav a[aria-current="page"] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+/* Menu button: hidden on wide screens, shown on phones */
+.menu-toggle {
+  display: none; align-items: center; gap: 0.5em;
+  background: none; border: 1px solid var(--color-border); border-radius: var(--radius);
+  color: var(--color-text); font: inherit; font-weight: 600; padding: 0.4em 0.8em; cursor: pointer;
+}
+.menu-toggle-bars, .menu-toggle-bars::before, .menu-toggle-bars::after {
+  display: block; width: 18px; height: 2px; background: currentColor; position: relative;
+}
+.menu-toggle-bars::before, .menu-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.menu-toggle-bars::before { top: -6px; }
+.menu-toggle-bars::after  { top: 6px; }
+
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-flex; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; padding: 0.5rem 1.5rem 1rem; }
+  .site-nav a { display: block; padding: 0.7em 0; }
+  /* Without JavaScript, always show the menu so links still work */
+  .no-js .site-nav { display: block; position: static; }
+}
+
+/* =====================================================================
+   4. BANNERS
+   ===================================================================== */
+.hero {
+  background: var(--hero-gradient);
+  padding: clamp(4rem, 12vw, 8rem) 0;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+/* Small "stars" drawn with CSS, no image needed */
+.hero::before, .page-banner::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 90%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 50%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 65% 60%, #fff 50%, transparent 51%);
+}
+.hero .container, .page-banner .container { position: relative; }
+.hero h1 { color: var(--color-accent); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem;
+  color: var(--color-text-muted); margin-bottom: 0.8em;
+}
+.hero-tagline { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+
+.page-banner {
+  background: var(--hero-gradient);
+  padding: 3.5rem 0 2.5rem; position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+.page-banner h1 { color: var(--color-accent); margin-bottom: 0.2em; }
+.page-banner p { color: var(--color-text-muted); margin: 0; }
+
+/* =====================================================================
+   5. SECTIONS AND LAYOUT
+   ===================================================================== */
+.section { padding: clamp(3rem, 7vw, 5rem) 0; }
+.section-alt { background: var(--color-background-alt); }
+
+/* Photo next to text; stacks on phones */
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: center; }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+
+.portrait {
+  width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 50%; border: 4px solid var(--color-accent);
+}
+
+/* =====================================================================
+   6. BUTTONS
+   ===================================================================== */
+.button-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.hero .button-row { justify-content: center; }
+.button {
+  display: inline-block; padding: 0.75em 1.5em; border-radius: var(--radius);
+  background: var(--color-accent); color: var(--color-on-accent);
+  font-weight: 700; text-decoration: none; border: 2px solid var(--color-accent);
+  transition: background 0.2s, color 0.2s;
+}
+.button:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); color: var(--color-on-accent); }
+.button-outline { background: transparent; color: var(--color-accent); }
+.button-outline:hover { background: var(--color-accent); color: var(--color-on-accent); }
+
+.text-link { font-weight: 600; }
+
+/* =====================================================================
+   7. ARTICLE CARDS
+   ===================================================================== */
+.card-grid {
+  display: grid; gap: 1.5rem; margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+}
+.card-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.card-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.card-body .text-link { margin-top: auto; }
+.card-source {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-text-muted); margin-bottom: 0.4em;
+}
+.card-title { margin: 0 0 0.6em; font-size: 1.1rem; }
+.card-title a { color: var(--color-text); text-decoration: none; }
+.card-title a:hover { color: var(--color-accent); }
+
+/* =====================================================================
+   8. LISTS (CV, publications, resources)
+   ===================================================================== */
+.timeline, .pub-list, .link-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.timeline li, .pub-list li, .link-list li {
+  padding: 0.8em 0 0.8em 1em; border-left: 2px solid var(--color-border); margin-bottom: 0.5em;
+}
+.timeline li.placeholder, .pub-list li.placeholder, .link-list li.placeholder {
+  border-left: 3px dashed var(--color-accent);
+}
+
+/* =====================================================================
+   9. FOOTER
+   ===================================================================== */
+.site-footer {
+  background: var(--color-surface); border-top: 1px solid var(--color-border);
+  padding: 3.5rem 0 2rem;
+}
+.contact-list { list-style: none; padding: 0; margin: 1.2rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; }
+.contact-list a { font-weight: 600; }
+.copyright { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
